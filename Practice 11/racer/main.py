@@ -32,11 +32,6 @@ background = pygame.image.load(
 background = pygame.transform.scale(
     background, (WIDTH, HEIGHT)
 )
-# Load crash sound if available
-crash_sound = None
-
-if pygame.mixer.get_init() and os.path.exists("images/crash.wav"):
-    crash_sound = pygame.mixer.Sound("images/crash.wav")
 
 # Create fonts
 font = pygame.font.SysFont("Arial", 24, bold=True)
@@ -101,9 +96,6 @@ while running:
         # Check collision with enemy
         if pygame.sprite.spritecollideany(player, enemies):
             game_over = True
-            # Play crash sound
-            if crash_sound:
-                crash_sound.play()
 
     # Draw background
     screen.blit(background, (0, 0))
